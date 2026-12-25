@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เปิดเพลงงานเลี้ยง</title>
+<meta name="claude:search" content="เว็บเปิดเพลงงานเลี้ยงสำหรับฉายขึ้นจอโปรเจกเตอร์ เลือกเพลง YouTube และเพลงบรรเลงตามธีมคริสต์มาส ปีใหม่ สงกรานต์ วันเกิด เพลงเด็ก และเพลงสากลฮิต จัดคิว ลากเรียงลำดับ เพิ่มลิงก์ YouTube เอง และฉายเต็มจอพร้อมฉากการ์ตูนเคลื่อนไหว คล้าย party jukebox, playlist player, karaoke screen">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2a1145">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4f8b'/%3E%3Cpath d='M25 44V18l22-5v26' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cellipse cx='19' cy='45' rx='7' ry='5.5' fill='%23fff'/%3E%3Cellipse cx='41' cy='40' rx='7' ry='5.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-look="newyear">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.6v14.8c0 .9 1 1.4 1.7.9l11-7.4c.7-.4.7-1.4 0-1.8l-11-7.4c-.7-.5-1.7 0-1.7.9z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.5 5v14M16.5 5v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5.4v13.2c0 .8.9 1.3 1.6.8l9.4-6.6c.6-.4.6-1.2 0-1.6L6.600 4.600C5.900 4.100 5 4.600 5 5.400z" fill="currentColor"/><path d="M19 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><g transform="matrix(-1 0 0 1 24 0)"><use href="#i-next"/></g></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14.500l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="6" r="1.700"/><circle cx="15" cy="6" r="1.700"/><circle cx="9" cy="12" r="1.700"/><circle cx="15" cy="12" r="1.700"/><circle cx="9" cy="18" r="1.700"/><circle cx="15" cy="18" r="1.700"/></g></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-screen" viewBox="0 0 24 24"><path d="M3.500 4.500h17v11h-17zM12 15.500v4M8 19.800h8" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3.500 7H7c4.500 0 5.500 10 10 10h3.500M3.500 17H7c1.600 0 2.700-1.200 3.600-2.800M13.500 9.700C14.400 8.200 15.400 7 17 7h3.500M18 4.300L20.700 7 18 9.700M18 14.300l2.700 2.700-2.700 2.700" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M5 11.500V10a3.500 3.500 0 013.500-3.500H19M16 3.500l3 3-3 3M19 12.500V14a3.500 3.500 0 01-3.500 3.500H5M8 20.500l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M5 19l.9-4L16 4.900l3.100 3.100L9 18.100z" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linejoin="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6" fill="none" stroke="currentColor" stroke-width="2.300"/><path d="M15.200 15.200L20 20" stroke="currentColor" stroke-width="2.300" stroke-linecap="round"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6.500h16M4 12h16M4 17.500h9" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M12 15V4M8 7.500L12 3.500l4 4M5 12.500V19a1.500 1.500 0 001.500 1.500h11A1.500 1.500 0 0019 19v-6.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.500 7V4.500h5V7M7 7l.8 12.500h8.400L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header id="top">
+  <h1>เปิดเพลงงานเลี้ยง</h1>
+  <nav id="themes" aria-label="ธีมงาน"></nav>
+</header>
+
+<main>
+  <section id="deck" aria-label="จอฉาย">
+    <div id="stage" class="stage"></div>
+    <div id="bar">
+      <button class="ic" id="b-prev" aria-label="เพลงก่อนหน้า"><svg><use href="#i-prev"/></svg></button>
+      <button class="ic main" id="b-play" aria-label="เล่น"><svg><use href="#i-play"/></svg></button>
+      <button class="ic" id="b-next" aria-label="เพลงถัดไป"><svg><use href="#i-next"/></svg></button>
+      <span id="t-now" class="tm">0:00</span>
+      <input type="range" id="r-seek" min="0" max="1000" value="0" aria-label="ตำแหน่งในเพลง">
+      <span id="t-dur" class="tm">0:00</span>
+      <label class="vol"><svg><use href="#i-vol"/></svg><input type="range" id="r-vol" min="0" max="100" value="85" aria-label="ความดัง"></label>
+    </div>
+    <div id="cast">
+      <button class="big" id="b-full"><svg><use href="#i-full"/></svg>ฉายเต็มจอ</button>
+      <button class="big alt" id="b-win"><svg><use href="#i-screen"/></svg>เปิดจอที่สอง</button>
+      <p id="castnote">ต่อโปรเจกเตอร์แบบขยายจอ ให้กด “เปิดจอที่สอง” แล้วลากหน้าต่างไปไว้บนจอโปรเจกเตอร์ เครื่องนี้จะใช้คุมเพลงได้โดยคนดูไม่เห็น</p>
+    </div>
+    <div id="say">
+      <label for="f-msg">ข้อความบนจอ<input id="f-msg" maxlength="60" autocomplete="off"></label>
+      <label for="f-sub">บรรทัดรอง<input id="f-sub" maxlength="80" autocomplete="off" placeholder="ชื่องาน หรือชื่อหน่วยงาน"></label>
+      <label for="f-scene">ฉาก<select id="f-scene"></select></label>
+      <label for="f-frame">วิดีโอ YouTube<select id="f-frame"><option value="1">มีกรอบธีมและข้อความ</option><option value="0">วิดีโอเต็มจอ</option></select></label>
+      <button class="ghost" id="b-count">นับถอยหลัง 10 วินาที</button>
+    </div>
+  </section>
+
+  <section id="queue" aria-labelledby="h-queue">
+    <div class="hd"><h2 id="h-queue">คิวเพลง</h2><span id="qsum"></span></div>
+    <div class="tools">
+      <button id="q-loop" aria-pressed="true"><svg><use href="#i-loop"/></svg>วนซ้ำ</button>
+      <button id="q-shuf"><svg><use href="#i-shuffle"/></svg>สลับ</button>
+      <button id="q-lists"><svg><use href="#i-list"/></svg>ลิสต์ที่บันทึก</button>
+      <button id="q-send"><svg><use href="#i-send"/></svg>ย้ายเครื่อง</button>
+      <button id="q-clear"><svg><use href="#i-trash"/></svg>ล้าง</button>
+    </div>
+    <ol id="qlist"></ol>
+  </section>
+
+  <section id="lib" aria-labelledby="h-lib">
+    <div class="hd">
+      <h2 id="h-lib">คลังเพลง</h2>
+      <button class="big" id="b-add"><svg><use href="#i-plus"/></svg>เพิ่มเพลงจาก YouTube</button>
+    </div>
+    <div class="find">
+      <div class="seg" id="kinds" role="group" aria-label="ชนิดเพลง"></div>
+      <label class="search"><svg><use href="#i-search"/></svg><input id="f-find" type="search" placeholder="ค้นหาชื่อเพลงหรือศิลปิน" aria-label="ค้นหาเพลง"></label>
+      <button class="ghost" id="l-all">เล่นทั้งธีม</button>
+      <button class="ghost" id="l-append">ต่อท้ายคิวทั้งธีม</button>
+    </div>
+    <ul id="cards"></ul>
+    <p id="libnote"></p>
+  </section>
+</main>
+
+<footer><p>เพลง YouTube เล่นผ่านตัวเล่นของ YouTube และเป็นของเจ้าของช่องแต่ละช่อง เพลงบรรเลงเรียบเรียงและแต่งขึ้นสำหรับเว็บนี้ ใช้เสียงเครื่องดนตรี MuseScore General (MIT)</p></footer>
+
+<dialog id="d-add" aria-labelledby="h-add">
+  <form method="dialog">
+    <h2 id="h-add">เพิ่มเพลงจาก YouTube</h2>
+    <label for="a-find">ยังไม่มีลิงก์ ค้นหาก่อน</label>
+    <div class="row"><input id="a-find" placeholder="เช่น เพลงปีใหม่ ลูกทุ่ง"><a class="btnlink" id="a-go" target="_blank" rel="noopener" href="https://www.youtube.com/">เปิดหน้าค้นหา</a></div>
+    <label for="a-url">วางลิงก์เพลง</label>
+    <textarea id="a-url" rows="3" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off"></textarea>
+    <p class="hint">วางหลายเพลงพร้อมกันได้ บรรทัดละลิงก์ หรือวางลิงก์เพลย์ลิสต์ก็ได้</p>
+    <ul id="a-list"></ul>
+    <fieldset id="a-themes"><legend>ใส่ไว้ในธีม</legend></fieldset>
+    <label class="ck"><input type="checkbox" id="a-q" checked>ต่อท้ายคิวเพลงด้วย</label>
+    <div class="foot"><button type="button" data-close class="ghost">ยกเลิก</button><button value="ok" class="big" id="a-ok" disabled>เพิ่มเพลง</button></div>
+  </form>
+</dialog>
+
+<dialog id="d-edit" aria-labelledby="h-edit">
+  <form method="dialog">
+    <h2 id="h-edit">แก้ไขเพลง</h2>
+    <label for="e-title">ชื่อเพลง</label><input id="e-title" maxlength="120">
+    <label for="e-by">ศิลปินหรือคำอธิบาย</label><input id="e-by" maxlength="120">
+    <fieldset id="e-themes"><legend>อยู่ในธีม</legend></fieldset>
+    <div class="foot"><button type="button" data-close="del" class="ghost warn" id="e-del">เอาออกจากคลัง</button><button type="button" data-close class="ghost">ยกเลิก</button><button value="ok" class="big">บันทึก</button></div>
+  </form>
+</dialog>
+
+<dialog id="d-lists" aria-labelledby="h-lists">
+  <form method="dialog">
+    <h2 id="h-lists">ลิสต์ที่บันทึก</h2>
+    <label for="s-name">บันทึกคิวตอนนี้เป็นลิสต์ใหม่</label>
+    <div class="row"><input id="s-name" maxlength="60" placeholder="เช่น ช่วงกินข้าว"><button type="button" class="big" id="s-save">บันทึก</button></div>
+    <ul id="s-list"></ul>
+    <div class="foot"><button type="button" data-close class="ghost">ปิด</button></div>
+  </form>
+</dialog>
+
+<dialog id="d-send" aria-labelledby="h-send">
+  <form method="dialog">
+    <h2 id="h-send">ย้ายลิสต์ไปอีกเครื่อง</h2>
+    <p class="hint">คิว ลิสต์ที่บันทึก และเพลงที่เพิ่มเองเก็บอยู่ในเครื่องนี้ ถ้าวันงานใช้อีกเครื่อง ให้คัดลอกไปเปิดที่นั่น</p>
+    <div class="row"><button type="button" class="big" id="x-link">คัดลอกลิงก์</button><button type="button" class="ghost" id="x-code">คัดลอกรหัส</button></div>
+    <label for="x-out">รหัสของเครื่องนี้</label><textarea id="x-out" rows="3" readonly></textarea>
+    <label for="x-in">รับจากเครื่องอื่น วางลิงก์หรือรหัสที่นี่</label><textarea id="x-in" rows="3" autocomplete="off"></textarea>
+    <div class="foot"><button type="button" data-close class="ghost">ปิด</button><button type="button" class="big" id="x-take">นำเข้า</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" hidden><span></span><button type="button" hidden>เลิกทำ</button></div>
+
+<script src="songs.js"></script>
+<script src="scenes.js"></script>
+<script src="stage.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
