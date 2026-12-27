@@ -11,7 +11,8 @@
     { id: 'songkran', name: 'สงกรานต์', msg: 'สุขสันต์\u200bวันสงกรานต์', edge: '#07618a' },
     { id: 'birthday', name: 'วันเกิด', msg: 'สุขสันต์\u200bวันเกิด', edge: '#b81f58' },
     { id: 'kids', name: 'เพลงเด็ก', msg: 'มาร้องเพลง\u200bกันเถอะ', edge: '#1766b3' },
-    { id: 'hits', name: 'สากลฮิต', msg: 'คืนนี้\u200bมาปาร์ตี้กัน', edge: '#a3185e' }];
+    { id: 'hits', name: 'สากลฮิต', msg: 'คืนนี้\u200bมาปาร์ตี้กัน', edge: '#a3185e' },
+    { id: 'inst', name: 'บรรเลงสากล', msg: 'ยินดีต้อนรับ\u200bสู่งานเลี้ยง', edge: '#7a2f1c' }];
   const TH = Object.fromEntries(THEMES.map(t => [t.id, t]));
   const HOSTED = !!window.claude || /claude(usercontent)?\.(ai|com)$/.test(location.hostname);     // หน้า Claude เล่น YouTube ในหน้าไม่ได้
   const SCREEN = location.hash === '#screen';
@@ -149,12 +150,12 @@
   const KINDS = [['all', 'ทั้งหมด'], ['yt', 'YouTube'], ['tune', 'เพลงบรรเลง'], ['mine', 'เพิ่มเอง']];
   $('#kinds').innerHTML = KINDS.map(([k, n]) => `<button data-k="${k}">${n}</button>`).join(''); $('#kinds').onclick = e => { const k = e.target.closest('[data-k]')?.dataset.k; if (k) { S.kind = k; save(); paintCards(); } };
   $('#f-find').oninput = () => paintCards();
-  function shown() { const f = $('#f-find').value.trim().toLowerCase(); return all().filter(s => (f ? (s.title + ' ' + (s.by || '')).toLowerCase().includes(f) : S.kind === 'mine' || s.themes.includes(S.theme)) && (S.kind === 'all' || (S.kind === 'mine' ? !BASE.has(s.id) : s.kind === S.kind))).sort((a, b) => f ? 0 : (b.themes[0] === S.theme) - (a.themes[0] === S.theme)); }
+  function shown() { const f = $('#f-find').value.trim().toLowerCase(); return all().filter(s => (f ? (s.title + ' ' + (s.by || '')).toLowerCase().includes(f) : S.kind === 'mine' || s.themes.includes(S.theme)) && (S.kind === 'all' || (S.kind === 'mine' ? !BASE.has(s.id) : S.kind === 'tune' ? s.kind === 'tune' || s.themes.includes('inst') : s.kind === S.kind))).sort((a, b) => f ? 0 : (b.themes[0] === S.theme) - (a.themes[0] === S.theme)); }
   function paintCards() {
     const l = shown(), f = $('#f-find').value.trim(), inQ = new Set(S.queue.map(q => q.id)), mine = S.kind === 'mine' && !f; $$('#kinds button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === S.kind));
     $('#h-lib').textContent = f ? 'ผลการค้นหา' : mine ? 'เพลงที่เพิ่มเอง' : 'คลังเพลง' + TH[S.theme].name.replace('เพลง', ''); $('#l-all').hidden = $('#l-append').hidden = !l.length || !!f; $('#l-all').textContent = mine ? 'เล่นทั้งหมด' : 'เล่นทั้งธีม'; $('#l-append').textContent = mine ? 'ต่อท้ายคิวทั้งหมด' : 'ต่อท้ายคิวทั้งธีม';
     const none = f ? `ไม่พบ “${esc(f)}” ในคลัง<br><button class="big" id="n-add" style="margin-top:12px">${ic('search')}ค้นหาใน YouTube แล้วเพิ่มเอง</button>` : mine ? 'ยังไม่ได้เพิ่มเพลงเอง กด “เพิ่มเพลงจาก YouTube” ได้เลย' : 'ไม่มีเพลงชนิดนี้ในธีม';
-    $('#cards').innerHTML = l.map(s => `<li data-id="${esc(s.id)}"><button class="cv" data-a="play" aria-label="เล่น ${esc(s.title)} ตอนนี้">${thumb(s)}${ic('play')}</button><div class="t"><b>${esc(s.title)}</b><span>${esc(s.by)}</span><span class="k">${s.kind === 'yt' ? 'YouTube' : s.fresh ? 'บรรเลง แต่งใหม่' : 'บรรเลง'}${s.sec ? ' ' + mmss(s.sec) : ''}</span></div><div class="act"><button class="add" data-a="add" aria-label="เพิ่ม ${esc(s.title)} ลงคิว" title="เพิ่มลงคิว">${ic(inQ.has(s.id) ? 'check' : 'plus')}</button><button class="ed" data-a="edit" aria-label="แก้ไข ${esc(s.title)}" title="แก้ไข">${ic('edit')}</button></div></li>`).join('') || `<li class="none">${none}</li>`;
+    $('#cards').innerHTML = l.map(s => `<li data-id="${esc(s.id)}"><button class="cv" data-a="play" aria-label="เล่น ${esc(s.title)} ตอนนี้">${thumb(s)}${ic('play')}</button><div class="t"><b>${esc(s.title)}</b><span>${esc(s.by)}</span><span class="k">${s.kind === 'yt' ? (s.themes.includes('inst') ? 'YouTube บรรเลง' : 'YouTube') : s.fresh ? 'บรรเลง แต่งใหม่' : 'บรรเลง'}${s.sec ? ' ' + mmss(s.sec) : ''}</span></div><div class="act"><button class="add" data-a="add" aria-label="เพิ่ม ${esc(s.title)} ลงคิว" title="เพิ่มลงคิว">${ic(inQ.has(s.id) ? 'check' : 'plus')}</button><button class="ed" data-a="edit" aria-label="แก้ไข ${esc(s.title)}" title="แก้ไข">${ic('edit')}</button></div></li>`).join('') || `<li class="none">${none}</li>`;
     $('#n-add')?.addEventListener('click', () => openAdd(f)); const h = S.hidden.length; $('#libnote').innerHTML = h ? `เอาออกจากคลังไว้ ${h} เพลง <button type="button" id="l-back">นำกลับมาทั้งหมด</button>` : ''; $('#l-back')?.addEventListener('click', () => { S.hidden = []; save(); paintCards(); });
   }
   $('#cards').onclick = e => {

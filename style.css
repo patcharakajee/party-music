@@ -12,6 +12,7 @@ body[data-look=songkran]{--bg:#04577b;--deep:#033c56;--lift:#0f6c93;--ac:#ff9a1f
 body[data-look=birthday]{--bg:#7d1a45;--deep:#5b0f30;--lift:#982a59;--ac:#ffb52e;--on:#3a1500;--hi:#ffdbe8;--edge:#b81f58}
 body[data-look=kids]{--bg:#a93c0a;--deep:#7f2b05;--lift:#bf4c17;--ac:#ffd93b;--on:#3a1d00;--hi:#fff0c2;--edge:#1766b3}
 body[data-look=hits]{--bg:#32209c;--deep:#20126e;--lift:#4631bd;--ac:#ff5b3a;--on:#fff;--hi:#ffe45c;--edge:#5a1fb0}
+body[data-look=inst]{--bg:#4d2617;--deep:#33160c;--lift:#683724;--ac:#f0ac3c;--on:#2b1200;--hi:#ffe2a6;--edge:#7a2f1c}
 
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -37,7 +38,7 @@ label{font-size:14px;color:var(--hi)}label input,label select{margin-top:4px;col
 
 #top,main,footer{max-width:1480px;margin-inline:auto;padding-inline:clamp(16px,2.4vw,36px)}
 #top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-top:18px;padding-bottom:16px}
-#themes{display:flex;gap:10px;overflow-x:auto;flex:1;padding:4px;justify-content:flex-end;scrollbar-width:none}
+#themes{display:flex;gap:10px;overflow-x:auto;flex:1 1 780px;padding:4px;justify-content:flex-end;scrollbar-width:none}
 #themes button{position:relative;flex:1 1 98px;max-width:136px;min-width:98px;height:62px;overflow:hidden;border-radius:14px;padding:0;background-size:cover;background-position:70% 60%;text-align:left}
 #themes button::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 20%,#000b)}
 #themes b{position:absolute;z-index:1;left:11px;bottom:5px;font-weight:500;font-size:15px}
@@ -45,7 +46,7 @@ label{font-size:14px;color:var(--hi)}label input,label select{margin-top:4px;col
 
 main{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:22px;align-items:start}
 #lib{grid-column:1/-1}
-@media(max-width:1020px){main{grid-template-columns:minmax(0,1fr)}#themes{justify-content:flex-start;flex-basis:100%}}
+@media(max-width:1020px){main{grid-template-columns:minmax(0,1fr)}#themes{justify-content:flex-start;flex-basis:100%;flex-wrap:wrap;overflow:visible;gap:9px}#themes button{flex:1 1 80px;min-width:80px;max-width:none}}
 
 /* ---------- จอฉาย ทุกขนาดคิดจากตัวจอเอง จึงเหมือนกันทั้งจอเล็กและเต็มจอ ---------- */
 .stage{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:18px;background:#000;container-type:size;isolation:isolate}
@@ -156,5 +157,5 @@ fieldset{border:0;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px}l
 #s-list li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--deep);border-radius:12px;padding:8px 8px 8px 14px}#s-list div{flex:1 1 150px}#s-list b{font-weight:500;display:block}#s-list span{font-size:14px;color:#ffffffd0}#s-list button{background:var(--lift);padding:4px 12px;font-size:14px}
 #toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:60;display:flex;align-items:center;gap:12px;background:#fff;color:#241030;border-radius:14px;padding:8px 18px;max-width:calc(100vw - 24px);box-shadow:0 10px 34px #0008;min-height:48px}
 #toast[hidden]{display:none}#toast button{color:#b3124f;font-weight:500;padding:0 6px;white-space:nowrap}#toast button[hidden]{display:none}
-@media(max-width:620px){#bar{flex-wrap:wrap}#r-seek{flex:1 1 40%}.vol{width:100%}#say{grid-template-columns:minmax(0,1fr)}.big{padding-inline:16px}#cast .big{flex:1}#cards li{grid-template-columns:92px minmax(0,1fr) auto}#cards .cv{width:92px}#qlist .act .mv{width:32px}}
+@media(max-width:620px){#themes button{height:48px}#themes b{font-size:13px;left:8px;bottom:3px}#bar{flex-wrap:wrap}#r-seek{flex:1 1 40%}.vol{width:100%}#say{grid-template-columns:minmax(0,1fr)}.big{padding-inline:16px}#cast .big{flex:1}#cards li{grid-template-columns:92px minmax(0,1fr) auto}#cards .cv{width:92px}#qlist .act .mv{width:32px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
